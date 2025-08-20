@@ -1,0 +1,30 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/source_code_study?useSSL=false&serverTimezone=UTC&characterEncoding=UTF-8
+    username: root
+    password: root123456
+    # 连接池配置 (HikariCP默认)
+    hikari:
+      connection-timeout: 30000
+      maximum-pool-size: 20
+      minimum-idle: 5
+
+mybatis:
+  # 配置Mapper XML文件位置 (支持Ant风格路径)
+  mapper-locations: classpath:mappers/**/*.xml
+  # 配置实体类别名包路径
+  type-aliases-package: com.le.source_code_springboot_project.entity
+  # 开启驼峰命名自动映射
+  configuration:
+    map-underscore-to-camel-case: true
+    # 其他MyBatis原生配置
+    default-fetch-size: 110
+    default-statement-timeout: 30
+  # 配置类型处理器包路径
+  #type-handlers-package: com.example.yourproject.handler
+
+# 可选：开启MyBatis SQL日志打印
+logging:
+  level:
+    com.example.yourproject.mapper: DEBUG  # Mapper接口所在包
